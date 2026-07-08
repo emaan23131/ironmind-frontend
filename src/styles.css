@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-emerald: var(--emerald);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-crimson: var(--crimson);
+  --color-crimson-soft: var(--crimson-soft);
+  --color-warm-white: var(--warm-white);
+  --color-cool-gray: var(--cool-gray);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Executive palette — exact hex */
+  --background: #0F1115;
+  --foreground: #ECEDEE;             /* warm white */
+  --warm-white: #ECEDEE;
+  --cool-gray: #8A8F98;
+
+  --surface: #171A1F;
+  --surface-2: #1D2127;
+  --surface-3: #23272E;
+
+  --card: #171A1F;
+  --card-foreground: #ECEDEE;
+  --popover: #1D2127;
+  --popover-foreground: #ECEDEE;
+
+  --primary: #3FB68B;                /* muted emerald */
+  --primary-foreground: #0F1115;
+  --secondary: #1D2127;
+  --secondary-foreground: #ECEDEE;
+  --muted: #1D2127;
+  --muted-foreground: #8A8F98;
+  --accent: #23272E;
+  --accent-foreground: #ECEDEE;
+
+  --hairline: rgba(255,255,255,0.06);
+  --hairline-strong: rgba(255,255,255,0.10);
+  --border: rgba(255,255,255,0.07);
+  --input: rgba(255,255,255,0.09);
+  --ring: rgba(63,182,139,0.45);
+
+  --emerald: #3FB68B;
+  --emerald-soft: rgba(63,182,139,0.12);
+  --teal: #4FB3B0;
+  --teal-soft: rgba(79,179,176,0.12);
+  --amber: #E0B872;
+  --amber-soft: rgba(224,184,114,0.14);
+  --crimson: #D26A6A;
+  --crimson-soft: rgba(210,106,106,0.13);
+
+  --destructive: #D26A6A;
+  --destructive-foreground: #ECEDEE;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02","cv03","cv04","ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.005em;
+  }
+  ::selection { background: rgba(63,182,139,0.28); }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.10); }
+}
+
+@utility hairline-b { border-bottom: 1px solid var(--hairline); }
+@utility hairline-t { border-top: 1px solid var(--hairline); }
+@utility hairline-r { border-right: 1px solid var(--hairline); }
+@utility hairline-l { border-left: 1px solid var(--hairline); }
+@utility hairline { border: 1px solid var(--hairline); }
+@utility hairline-strong { border: 1px solid var(--hairline-strong); }
+
+@utility text-balance { text-wrap: balance; }
+
+@utility grid-dots {
+  background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility ring-soft {
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 0 rgba(255,255,255,0.02) inset;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+@utility pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@utility shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 400px 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+@keyframes marquee-y {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility fade-up { animation: fade-up 0.35s ease-out both; }
